@@ -1,5 +1,7 @@
 package model;
 
+import view.Observateur;
+
 public interface Sujet {
     public void enregistrerObservateur(Observateur o);
     public void supprimerObservateur(Observateur o);
