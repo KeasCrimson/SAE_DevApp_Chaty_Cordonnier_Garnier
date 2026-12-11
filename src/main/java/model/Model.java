@@ -5,11 +5,12 @@ import model.struct.Struct;
 import java.util.ArrayList;
 
 public class Model implements Sujet{
+
     private ArrayList<Struct> structures;
     private ArrayList<Lien> liens;
     private ArrayList<Observateur> observateurs;
 
-    public Model {
+    public Model() {
         this.structures = new ArrayList<Struct>();
         this.liens = new ArrayList<Lien>();
     }
