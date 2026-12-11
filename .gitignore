@@ -1,3 +1,7 @@
 *.class
 .idea/
 out/
+/target
+mvnw
+mvnw.cmd
+.mvn
