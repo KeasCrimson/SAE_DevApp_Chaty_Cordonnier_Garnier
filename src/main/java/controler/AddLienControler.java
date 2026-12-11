@@ -2,7 +2,7 @@ package controler;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
-import model.Lien;
+import model.lien.Lien;
 import model.Model;
 import model.Sujet;
 import model.struct.Struct;

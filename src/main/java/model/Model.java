@@ -1,5 +1,6 @@
 package model;
 
+import model.lien.Lien;
 import model.struct.Struct;
 import view.Observateur;
 

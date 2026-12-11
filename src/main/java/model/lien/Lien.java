@@ -1,4 +1,4 @@
-package model;
+package model.lien;
 import Exceptions.InterfaceInterfaceException;
 import model.struct.Interface;
 import model.struct.Struct;
