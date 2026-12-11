@@ -1,18 +1,27 @@
 package model;
-
+import Exceptions.InterfaceInterfaceException;
+import model.struct.Interface;
 import model.struct.Struct;
-
 /**
  * Class représentant les liaisons entre les structures de données
  */
-public class Lien {
-    private LienType type;
-    private Struct[] structs;
+public abstract class Lien{
+    private Struct origine;
+    private Struct arrivee;
 
-    public  Lien(LienType type, Struct depart, Struct arrive) {
-        this.type = type;
-        structs = new Struct[2];
-        structs[0] = depart;
-        structs[1] = arrive;
+    public Lien(Struct o, Struct a) throws InterfaceInterfaceException{
+        if (o instanceof Interface) {
+            throw new InterfaceInterfaceException();
+        }
+        this.origine = o;
+        this.arrivee = a;
+    }
+
+    public Struct getOrigine(){
+        return this.origine;
+    }
+
+    public Struct getArrivee(){
+        return this.arrivee;
     }
 }
