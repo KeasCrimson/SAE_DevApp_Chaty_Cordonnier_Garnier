@@ -1,3 +1,7 @@
+package model;
+
+import model.struct.Struct;
+
 import java.util.ArrayList;
 
 public class Model implements Sujet{
