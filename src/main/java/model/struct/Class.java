@@ -3,6 +3,9 @@ package model.struct;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Class représentant l'ensemble des différentes structures de données en java
+ */
 public class Class extends Struct{
     private boolean isAbstract;
     private List<Attribute> attributes;

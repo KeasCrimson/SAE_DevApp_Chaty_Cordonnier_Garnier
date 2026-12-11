@@ -2,6 +2,9 @@ package model.struct;
 
 import java.util.List;
 
+/**
+ * Class représentant les constructeur d'une class java
+ */
 public class Constructeur {
     private String name;
     private List<Param> parameters;

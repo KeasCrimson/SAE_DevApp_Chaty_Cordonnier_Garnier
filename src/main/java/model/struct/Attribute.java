@@ -1,5 +1,8 @@
 package model.struct;
 
+/**
+ * Class représentant les attribut d'une class
+ */
 public class Attribute {
     protected String name;
     protected String type;
