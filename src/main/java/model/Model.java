@@ -38,10 +38,6 @@ public class Model implements Sujet{
         this.liens.remove(l);
     }
 
-    public void modifierLien(Lien l){
-        throw new Error("Pas encore implémenté");
-    }
-
     public void modifierStructure(Struct s){
         throw new Error("Pas encore implémenté");
     }
