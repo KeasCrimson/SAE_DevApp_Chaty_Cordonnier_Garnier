@@ -17,7 +17,7 @@ public class AddStructControler implements EventHandler<MouseEvent> {
     public void handle(MouseEvent event) {
         if (this.sujet instanceof Model) {
             Model model = (Model) this.sujet;
-            model.displayChooseStruct();
+            model.toggleDisplayChooseStruct();
         }
     }
 }
