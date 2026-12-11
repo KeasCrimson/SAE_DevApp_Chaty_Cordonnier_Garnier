@@ -1,18 +1,24 @@
 package model;
 
 import model.struct.Struct;
+import view.Observateur;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Model implements Sujet{
-
     private ArrayList<Struct> structures;
     private ArrayList<Lien> liens;
     private ArrayList<Observateur> observateurs;
+    private Map<ListMenu, Boolean> listDisplayedMenu;
 
     public Model() {
+        this.observateurs = new ArrayList<>();
         this.structures = new ArrayList<Struct>();
         this.liens = new ArrayList<Lien>();
+        this.listDisplayedMenu = new HashMap<ListMenu, Boolean>();
     }
 
     public void ajouterStructure(Struct struct){
@@ -48,6 +54,19 @@ public class Model implements Sujet{
     }
 
     public void notifierObservateurs(){
-        throw new Error("Pas encore implémenté");
+        observateurs.forEach(Observateur::actualiser);
+    }
+
+    public void displayChooseStruct(){
+        listDisplayedMenu.put(ListMenu.ADDSTRUCTURE, !listDisplayedMenu.get(ListMenu.ADDSTRUCTURE));
+        notifierObservateurs();
+    }
+
+    public Map<ListMenu, Boolean> getListDisplayedMenu() {
+        return listDisplayedMenu;
+    }
+
+    public List<Struct> getStructures() {
+        return structures;
     }
 }

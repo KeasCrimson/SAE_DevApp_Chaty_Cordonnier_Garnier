@@ -34,4 +34,8 @@ public abstract class Struct {
     public void supprMethode(Methode methode) {
         this.methodes.remove(methode);
     }
+
+    public String getName() {
+        return name;
+    }
 }
