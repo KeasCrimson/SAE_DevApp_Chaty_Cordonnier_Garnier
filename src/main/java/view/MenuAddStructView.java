@@ -25,14 +25,14 @@ public class MenuAddStructView extends VBox implements Observateur{
                 new Button("Interface")
         );
         this.getChildren().addAll(this.buttons);
-        model.getListDisplayedMenu().put(ListMenu.ADDSTRUCTURE, false);
+        model.getListDisplayedMenu().put(ListMenu.ADD_STRUCTURE, false);
         this.setOpacity(0);
     }
 
     @Override
     public void actualiser() {
-        System.out.println(ListMenu.ADDSTRUCTURE + " : " + model.getListDisplayedMenu().get(ListMenu.ADDSTRUCTURE));
+        System.out.println(ListMenu.ADD_STRUCTURE + " : " + model.getListDisplayedMenu().get(ListMenu.ADD_STRUCTURE));
 
-        this.setOpacity(this.model.getListDisplayedMenu().get(ListMenu.ADDSTRUCTURE) ? 1 : 0);
+        this.setOpacity(this.model.getListDisplayedMenu().get(ListMenu.ADD_STRUCTURE) ? 1 : 0);
     }
 }

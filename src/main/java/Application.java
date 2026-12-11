@@ -1,6 +1,8 @@
 import controler.AddStructControler;
+import controler.DisplayAddLienControler;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -19,20 +21,26 @@ public class Application extends javafx.application.Application {
         Model model = new Model();
 
         // View
-        MenuAddStructView obs = new MenuAddStructView(model);
+        MenuAddStructView addStructView = new MenuAddStructView(model);
+        MenuAddLienView addLienView = new MenuAddLienView(model);
 
         // Controler
-        AddStructControler contr = new AddStructControler(model);
-        Button but = new Button("Ajouter une Structure");
+        AddStructControler addStructControler = new AddStructControler(model);
+        DisplayAddLienControler addLienControler = new DisplayAddLienControler(model);
+        Button buttonAddStruct = new Button("Ajouter une Structure");
+        Button buttonAddLien = new Button("Ajouter un lien");
 
         // Ajout au model
-        model.enregistrerObservateur(obs);
+        model.enregistrerObservateur(addStructView);
+        model.enregistrerObservateur(addLienView);
 
         model.ajouterStructure(new Class("Test", false));
+        model.ajouterStructure(new Class("Test 2", false));
 
-        MenuAddLienView menu2 = new  MenuAddLienView(model);
-        VBox root = new VBox(but, obs, menu2);
-        but.setOnMouseClicked(contr);
+        HBox root = new HBox( new VBox(buttonAddStruct, addStructView), new VBox(buttonAddLien, addLienView));
+        buttonAddStruct.setOnMouseClicked(addStructControler);
+        buttonAddLien.setOnMouseClicked(addLienControler);
+
 
 
         Scene scene = new Scene(new Pane(root), 320, 240);

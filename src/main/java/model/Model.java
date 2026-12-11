@@ -58,8 +58,13 @@ public class Model implements Sujet{
         observateurs.forEach(Observateur::actualiser);
     }
 
-    public void displayChooseStruct(){
-        listDisplayedMenu.put(ListMenu.ADDSTRUCTURE, !listDisplayedMenu.get(ListMenu.ADDSTRUCTURE));
+    public void toggleDisplayChooseStruct(){
+        listDisplayedMenu.put(ListMenu.ADD_STRUCTURE, !listDisplayedMenu.get(ListMenu.ADD_STRUCTURE));
+        notifierObservateurs();
+    }
+
+    public void toggleDisplayAddLien(){
+        listDisplayedMenu.put(ListMenu.ADD_LIEN, !listDisplayedMenu.get(ListMenu.ADD_LIEN));
         notifierObservateurs();
     }
 
@@ -69,5 +74,14 @@ public class Model implements Sujet{
 
     public List<Struct> getStructures() {
         return structures;
+    }
+
+    public Struct getStructure(String nom){
+        for (Struct struct : structures){
+            if (struct.getName().equals(nom)){
+                return struct;
+            }
+        }
+        return null;
     }
 }
